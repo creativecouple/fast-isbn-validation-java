@@ -25,8 +25,8 @@
  * Its compact text format represents a digit-by-digit decision tree.
  *
  * @source International ISBN Agency
- * @serial 8a8dc08f-a00d-4ef9-8447-3fe3421a7d86
- * @version Fri, 20 Nov 2026 07:57:17 UTC
+ * @serial aaac86c3-20c4-47b1-ae21-4d05c1e2320a
+ * @version Fri, 27 Nov 2026 07:57:20 UTC
  * @author Peter Liske (CreativeCouple)
  */
 
@@ -931,10 +931,8 @@ TTTTT5
 1SSSSSSSSS
 SSSSSSSSS1
 2
-5TTTTTTTTTTTT
-TTTTTTT
-TTTTT52
-5UUUUU
+5TTTTTTTTTTTTT
+TTTTTUUUUU
 UUUUUTTTTTTTUU
 2
 SSSSS52
@@ -960,9 +958,7 @@ TTTTTTTTTSS
 SSUUSUUUUU
 R2
 SSSSS52T2
-6
-2
-5UUUUUUUUUUUUUUU
+5UUUUU
 R1S3TT1
 5UUUUU
 R1S2T3U
