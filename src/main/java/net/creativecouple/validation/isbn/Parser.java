@@ -106,6 +106,9 @@ final class Parser {
     }
 
     private static ISBN verifyRangeAndChecksum(char[] isbn) {
+        if (isbn[12] > '9') { // ISBN-10 with invalid checksum yields an out-of-range check digit
+            return null;
+        }
         Hyphenation hyphenation = ISBNRanges.ranges[isbn[0]][isbn[1]][isbn[2]][isbn[3]][isbn[4]][isbn[5]][isbn[6]][isbn[7]][isbn[8]][isbn[9]][isbn[10]][isbn[11]][isbn[12]];
         return hyphenation == null ? null : new ISBN(new String(isbn), hyphenation);
     }
