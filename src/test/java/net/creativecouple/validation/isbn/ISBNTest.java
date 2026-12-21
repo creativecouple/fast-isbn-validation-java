@@ -149,4 +149,11 @@ class ISBNTest {
 
         assertThatThrownBy(() -> ISBN.valueOf(" 978-0-6399635-4-9 ")).isInstanceOf(NumberFormatException.class);
     }
+
+    @Test
+    void testInvalidIsbn10Checksum() {
+        assertThatThrownBy(() -> ISBN.valueOf("0557404694")).isInstanceOf(NumberFormatException.class);
+        assertThatThrownBy(() -> ISBN.valueOf("0-8044-2195-X")).isInstanceOf(NumberFormatException.class);
+        assertThat(ISBNValidator.anyIsbn().hyphenation(ISBNValidatorBuilder.HyphenationOption.ANY).test("0557404694")).isFalse();
+    }
 }

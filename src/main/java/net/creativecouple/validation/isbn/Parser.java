@@ -95,7 +95,7 @@ final class Parser {
     private static void convertIsbn10To13(char[] isbn) {
         int checksum10 = (10 * isbn[0] + 9 * isbn[1] + 8 * isbn[2] + 7 * isbn[3] + 6 * isbn[4] + 5 * isbn[5]
                           + 4 * isbn[6] + 3 * isbn[7] + 2 * isbn[8] + isbn[9]) % 11;
-        isbn[12] = (char) ('0' + Math.min(9, checksum10) + (10 - ('9' + '8' + isbn[1] + isbn[3] + isbn[5] + isbn[7]
+        isbn[12] = (char) ('0' - checksum10 + (10 - ('9' + '8' + isbn[1] + isbn[3] + isbn[5] + isbn[7]
                                                                   + '0' + 3 * ('7' + isbn[0] + isbn[2] + isbn[4] + isbn[6] + isbn[8])) % 10) % 10);
         for (int x = 8; x >= 0; x--) {
             isbn[x + 3] = isbn[x];
